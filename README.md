@@ -1,0 +1,2 @@
+# TripBuddy
+Your Travel Buddy
