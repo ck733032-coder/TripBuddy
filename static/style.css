@@ -482,3 +482,43 @@ footer {
         padding: 20px;
     }
 }
+
+/* ===== TRAIN: paste at the very bottom of style.css ===== */
+body::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    bottom: 6px;
+    width: 360px;
+    height: 54px;
+    z-index: 50;
+    pointer-events: none;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 54'><g fill='%2360a5fa'><rect x='4' y='10' width='80' height='32' rx='7'/><rect x='92' y='10' width='80' height='32' rx='7'/><rect x='180' y='10' width='80' height='32' rx='7'/></g><path fill='%23ffb347' d='M268 10h52q30 4 38 32h-90z'/><path stroke='%23fff6e0' stroke-width='11' stroke-dasharray='14 7' d='M14 22h62M102 22h62M190 22h62M278 22h38'/><g fill='%23e2e8f0'><circle cx='22' cy='45' r='7'/><circle cx='66' cy='45' r='7'/><circle cx='110' cy='45' r='7'/><circle cx='154' cy='45' r='7'/><circle cx='198' cy='45' r='7'/><circle cx='242' cy='45' r='7'/><circle cx='286' cy='45' r='7'/><circle cx='336' cy='45' r='7'/></g></svg>") no-repeat;
+    animation: trainRun 14s linear infinite;
+}
+
+/* Railway track */
+body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 8px;
+    z-index: 49;
+    pointer-events: none;
+    background: repeating-linear-gradient(90deg, #94a3b8 0 6px, transparent 6px 18px);
+    border-top: 2px solid #cbd5e1;
+}
+
+@keyframes trainRun {
+    from { transform: translateX(-370px); }
+    to   { transform: translateX(100vw); }
+}
+
+footer { padding-bottom: 90px; }
+
+/* If animations are turned off on the device, show a parked train */
+@media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; left: 16px; }
+}
