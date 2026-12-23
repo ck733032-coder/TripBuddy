@@ -23,8 +23,6 @@ from langchain_core.messages import (
     SystemMessage,
 )
 from langchain_groq import ChatGroq
-# from tools.tavily_tool import tavily_search
-# from tools.flight_tool import search_flights
 from mcp_client import tavily_mcp_search, aviation_mcp_call, extract_destination, forecast_mcp_search, weather_mcp_search
 
 
@@ -53,7 +51,7 @@ if not GROQ_API_KEY:
 # =========================
 
 llm = ChatGroq(
-    model="qwen/qwen3.8-27b",
+    model="meta-llama/llama-prompt-guard-2-22m",
     api_key=GROQ_API_KEY
 )
 
@@ -90,11 +88,8 @@ Generate:
 
 1. Likely departure airport
 2. Likely arrival airport
-3. Airlines serving this route
-4. Typical flight duration
-5. Estimated airfare range
-6. Peak season pricing warning
-7. Booking advice
+3. Estimated airfare range
+4. Booking advice
 
 Return concise travel guidance.
 """
@@ -128,8 +123,8 @@ def flight_agent(state: TravelState):
 
         prompt = FLIGHT_AGENT_PROMPT.format(
             query=query,
-            airport_data=str(airports)[:500],
-            airline_data=str(airlines)[:500]
+            airport_data=str(airports)[:3000],
+            airline_data=str(airlines)[:3000]
         )
 
         response = llm.invoke([
@@ -340,7 +335,7 @@ travel_graph = graph.compile(checkpointer=checkpointer)
 
 
 # =========================
-# Function for FastAPI
+#  for FastAPI
 # =========================
 
 def run_travel_agent(user_input: str, thread_id: str | None = None):

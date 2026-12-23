@@ -81,8 +81,7 @@ client = MultiServerMCPClient(
             # Use the same Python environment that runs app.py.
             "command": sys.executable,
 
-            # Automatically use custom_weather_mcp_server.py
-            # from the current project directory.
+            
             "args": [
                 str(WEATHER_SERVER_PATH)
             ],
@@ -278,7 +277,7 @@ async def initialize_weather_tools():
         )
 
     # Load only Weather.
-    # Tavily and AviationStack will not be started.
+    
     tools = await client.get_tools(
         server_name="weather"
     )
