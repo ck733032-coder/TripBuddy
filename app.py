@@ -110,7 +110,6 @@ async def favicon():
     return JSONResponse(content={})
 
 
-
 if __name__ == "__main__":
     uvicorn.run(
         "app:app",
@@ -118,3 +117,4 @@ if __name__ == "__main__":
         port=8000,
         reload=True
     )
+
