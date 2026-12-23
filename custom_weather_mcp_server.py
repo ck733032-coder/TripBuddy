@@ -10,7 +10,7 @@ mcp = FastMCP("Weather MCP Server")
 
 OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
 
-
+#custom MCP
 @mcp.tool()
 def get_current_weather(city: str):
 
