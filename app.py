@@ -17,7 +17,7 @@ nest_asyncio.apply()
 BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
-    title="TripMate AI",
+    title="TripBuddy",
     description=(
         "TripBuddy your Trip planner"
     ),
